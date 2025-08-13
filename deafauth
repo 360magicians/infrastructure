@@ -1,0 +1,210 @@
+
+Welcome to **360Magicians**, the **Deaf-first AI business ecosystem**. This Wiki documents setup, workflows, and Magician jobs, all integrated with **DeafAUTH** for secure access and role management.
+
+---
+
+## 🔑 Platform Overview
+
+360Magicians orchestrates projects through **IDEA → BUILD → GROW → MANAGED**. Each stage is managed by specialized AI agents:
+
+| Stage  | Magician Roles                          | Description                                        |
+|--------|----------------------------------------|----------------------------------------------------|
+| IDEA   | ValidatorMagician, ResearchMagician    | Generate ideas, validate compliance, research market |
+| BUILD  | DeveloperMagician, DesignMagician      | Create repo, generate wireframes, develop MVP     |
+| GROW   | GrowthMagician, PartnershipMagician    | Marketing, analytics, onboarding                  |
+| MANAGED| ComplianceMagician, FinanceMagician, OpsMagician | Ongoing monitoring, reporting, operations |
+
+All tasks are **Deaf-first**: ASL-ready interfaces, captions, and accessibility features.
+
+---
+
+## 🔒 DeafAUTH Integration
+
+**DeafAUTH** secures authentication & identity verification:
+
+- Web2 & Web3 login
+- Role-based access
+- Magician assignment
+- API token security
+
+**Example DeafAUTH token use:**
+
+```bash
+export DEAFAUTH_TOKEN=<YOUR_ACCESS_TOKEN>
+curl -H "Authorization: Bearer $DEAFAUTH_TOKEN" \
+     https://api.360magicians.com/jobs/list
+````
+
+**User profile JSON example:**
+
+```json
+{
+  "user_id": "deaf123",
+  "auth_type": "web3_wallet",
+  "permissions": ["IDEA_GENERATOR", "BUILD_ACCESS", "GROW_DASHBOARD"],
+  "profile": {
+    "display_name": "PinkMagician",
+    "language": "ASL",
+    "privacy": "private"
+  }
+}
+```
+
+---
+
+## 🧠 IDEA Stage
+
+### 1. Generate Idea
+
+* **Job ID:** `idea-001`
+* **Assigned to:** IdeaMagician
+* **Inputs:** `prompt`
+* **Outputs:** `idea.json`
+
+```bash
+curl -X POST https://api.360magicians.com/idea \
+  -H "Authorization: Bearer $DEAFAUTH_TOKEN" \
+  -d '{"prompt": "Deaf-first SaaS idea"}'
+```
+
+### 2. Validate Idea
+
+* **Job ID:** `idea-002`
+* **Assigned to:** ValidatorMagician
+* **Inputs:** `idea.json`
+* **Outputs:** `validation_report.json`
+
+---
+
+### 3. Market Research
+
+* **Job ID:** `idea-003`
+* **Assigned to:** ResearchMagician
+* **Inputs:** `topic`, `target_audience`
+* **Outputs:** `market_research_report.md`
+
+---
+
+## 🏗 BUILD Stage
+
+### 1. Create Project Repo
+
+* **Job ID:** `build-001`
+* **Assigned to:** DeveloperMagician
+* **Inputs:** `project_name`, `project_description`
+* **Outputs:** `repository_url`
+
+### 2. Generate UI/UX Wireframes
+
+* **Job ID:** `build-002`
+* **Assigned to:** DesignMagician
+* **Inputs:** `idea.json`
+* **Outputs:** `wireframes.svg`
+
+### 3. Develop Frontend MVP
+
+* **Job ID:** `build-003`
+* **Assigned to:** DeveloperMagician
+* **Inputs:** `wireframes.svg`, `tech_stack`
+* **Outputs:** `frontend_codebase.zip`
+
+### 4. Develop Backend MVP
+
+* **Job ID:** `build-004`
+* **Assigned to:** DeveloperMagician
+* **Inputs:** `api_specs.json`, `tech_stack`
+* **Outputs:** `backend_codebase.zip`
+
+### 5. Deploy Staging Environment
+
+* **Job ID:** `build-005`
+* **Assigned to:** InfraMagician
+* **Inputs:** `frontend_codebase.zip`, `backend_codebase.zip`
+* **Outputs:** `staging_url`
+
+---
+
+## 📈 GROW Stage
+
+### 1. Setup Analytics Dashboard
+
+* **Job ID:** `grow-001`
+* **Assigned to:** DataMagician
+* **Inputs:** `app_url`, `kpis`
+* **Outputs:** `dashboard_url`
+
+### 2. Run Marketing Campaign
+
+* **Job ID:** `grow-002`
+* **Assigned to:** GrowthMagician
+* **Inputs:** `campaign_brief.md`
+* **Outputs:** `campaign_report.md`
+
+### 3. Onboard New Partners
+
+* **Job ID:** `grow-003`
+* **Assigned to:** PartnershipMagician
+* **Inputs:** `partner_list.csv`
+* **Outputs:** `onboarding_status.json`
+
+---
+
+## 🛡 MANAGED Stage
+
+### 1. Automate Compliance Reporting
+
+* **Job ID:** `managed-001`
+* **Assigned to:** ComplianceMagician
+* **Inputs:** `reporting_period`
+* **Outputs:** `compliance_report.pdf`
+
+### 2. Track Budget and Expenses
+
+* **Job ID:** `managed-002`
+* **Assigned to:** FinanceMagician
+* **Inputs:** `transactions.csv`
+* **Outputs:** `financial_report.pdf`
+
+### 3. Continuous Monitoring
+
+* **Job ID:** `managed-003`
+* **Assigned to:** OpsMagician
+* **Inputs:** `app_url`
+* **Outputs:** `monitoring_dashboard_url`
+
+---
+
+## 🔗 Dependencies & Orchestration
+
+Each job can define dependencies for sequential execution. Example:
+
+```json
+{
+  "job_id": "build-003",
+  "depends_on": ["build-002"]
+}
+```
+
+This ensures **frontend development waits for wireframes**.
+
+---
+
+## 🌐 Contribution Guidelines
+
+* Fork the repo & submit PRs for changes
+* Validate `idea.json` & workflow before submitting
+* Document all Magician jobs & endpoints
+* ASL video guides for accessibility required
+
+---
+
+## 📖 References
+
+* [DeafAUTH Docs](https://deafauth.org/docs)
+* [360Magicians API](https://api.360magicians.com/docs)
+* [LifecycleBlueprint JSON Schema](https://docs.mbtq.dev/lifecycleblueprint)
+
+---
+
+> **Pro Tip:** Always authenticate via DeafAUTH and validate your ideas before BUILD. This ensures **secure, compliant, and Deaf-first workflows**.
+
